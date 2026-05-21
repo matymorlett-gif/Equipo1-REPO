@@ -1,5 +1,6 @@
 #include <iostream>
 #include <vector>
+#include <random>
 #include "../models/Producto.h" //salir de la carpeta e ir a models
 #include "ProductoService.h"
 using namespace std;
@@ -15,21 +16,28 @@ int totalProductos = 0;
 //Create
 void ProductoService::agregarProducto(vector<Producto>& productos){
     Producto nuevoProducto;
-    //validar que no se pase del limite
-    /*
-    if(totalProductos >= MAX_PRODUCTOS){
-        cout << "No se pueden agregar mas productos, limite alcanzado." << endl;
-        return;
-    }
-    */
+if (productos.empty())
+{
+    nuevoProducto.id = 1; // Asignar ID 1 al primer producto
+} else {
+    // Asignar un ID único incrementando el último ID registrado
+    nuevoProducto.id = productos.back().id + 1; 
+}
+                                                   //validar que no se pase del limite
+                                                    /*
+                                                    if(totalProductos >= MAX_PRODUCTOS){
+                                                        cout << "No se pueden agregar mas productos, limite alcanzado." << endl;
+                                                        return;
+                                                    }
+                                                    */
 
-
+cout <<"ID asignado: " << nuevoProducto.id << endl;
 //Pedir los datos del producto
 //Agregar el producto al arreglo de objetos
 cout << "--Registrar Producto--" << endl;
-//pedir id
-cout << "ID: ";
-cin >> nuevoProducto.id;
+                                                                    //pedir id
+                                                                    //cout << "ID: ";
+                                                                    //cin >> nuevoProducto.id;
 //pedir nombre
 cin.ignore(); //limpiar el buffer
 cout << "Nombre: ";
@@ -79,6 +87,7 @@ void ProductoService::mostrarProductos(const vector<Producto>& productos){
              << productos[i].fechaCaducidad.anio << endl;
         cout << "-----------------------" << endl;
     }
+}
 // Eliminar producto
 void ProductoService::eliminarProducto(vector<Producto>& productos, int id){
         for (int i=0;i<productos.size(); i++){

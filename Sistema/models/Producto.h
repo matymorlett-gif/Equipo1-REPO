@@ -7,7 +7,7 @@ struct Producto
 {
     int id;
     string nombre;
-    int precio;
+    float precio;
     Fecha fechaCaducidad;
 };
 #endif // PRODUCTO_H
